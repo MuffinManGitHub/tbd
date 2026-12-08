@@ -1,69 +1,207 @@
-import Image from "next/image";
+const steps = [
+  {
+    number: "01",
+    title: "Tell us what feels doable",
+    description:
+      "Your goals, your schedule, your starting point. No tests and no perfect answers.",
+  },
+  {
+    number: "02",
+    title: "Get a plan that fits",
+    description:
+      "Beginner-friendly movement and food ideas shaped around your real life.",
+  },
+  {
+    number: "03",
+    title: "Make it yours as you go",
+    description:
+      "Check in, make changes, and find a rhythm that feels good to keep.",
+  },
+];
+
+function ArrowIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="arrow-icon"
+      viewBox="0 0 20 20"
+      fill="none"
+    >
+      <path
+        d="M4.167 10h11.666M10 4.167 15.833 10 10 15.833"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function PlanPreview() {
+  return (
+    <aside className="plan-preview" aria-label="Sample weekly plan preview">
+      <div className="plan-preview-header">
+        <div>
+          <p className="preview-overline">YOUR GOODFORM PLAN</p>
+          <h2>A balanced week</h2>
+          <p className="preview-subtitle">A realistic place to begin</p>
+        </div>
+        <span className="sample-badge">SAMPLE</span>
+      </div>
+
+      <div className="plan-summary">
+        <div className="summary-item">
+          <span className="summary-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="6" width="16" height="14" rx="2" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M8 4v4m8-4v4M4 10h16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+          </span>
+          <span><small>MOVEMENT</small><strong>3 sessions</strong></span>
+        </div>
+        <div className="summary-item">
+          <span className="summary-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.6" />
+              <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <span><small>SESSION LENGTH</small><strong>15–25 min</strong></span>
+        </div>
+      </div>
+
+      <div className="plan-list-heading">
+        <h3>This week</h3>
+        <span>3 ACTIVITIES</span>
+      </div>
+
+      <div className="activity-list">
+        <div className="activity-row">
+          <span className="activity-index">01</span>
+          <span className="activity-copy">
+            <small>STRENGTH</small>
+            <strong>Foundational strength</strong>
+            <span>25 min · Beginner</span>
+          </span>
+        </div>
+        <div className="activity-row">
+          <span className="activity-index">02</span>
+          <span className="activity-copy">
+            <small>CONDITIONING</small>
+            <strong>Low-impact cardio</strong>
+            <span>20 min · Beginner</span>
+          </span>
+        </div>
+        <div className="activity-row">
+          <span className="activity-index">03</span>
+          <span className="activity-copy">
+            <small>RECOVERY</small>
+            <strong>Mobility &amp; flexibility</strong>
+            <span>15 min · Beginner</span>
+          </span>
+        </div>
+      </div>
+
+      <div className="food-idea">
+        <span className="food-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 12h16a8 8 0 0 1-16 0Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+            <path d="M7 8c0-1 .7-1.6 1.5-2m4.5 2c0-1 .7-1.6 1.5-2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
+        </span>
+        <span className="food-copy">
+          <small>MEAL INSPIRATION</small>
+          <strong>Simple ideas matched to your preferences</strong>
+        </span>
+      </div>
+    </aside>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main>
+      <header className="site-header">
+        <a className="brand" href="#" aria-label="Goodform home">
+          <span className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M16 26s-10-5.8-10-13a5.5 5.5 0 0 1 10-3.2A5.5 5.5 0 0 1 26 13c0 7.2-10 13-10 13Z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <path d="M9 16h4l2-4 3 8 2-4h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <span>goodform</span>
+        </a>
+        <nav className="header-nav" aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a>
+          <a className="nav-cta" href="#how-it-works">
+            Find your starting point <ArrowIcon />
+          </a>
+        </nav>
+      </header>
+
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="eyebrow"><span /> A little more you, every day</p>
+          <h1 id="hero-title">
+            Feel good
+            <br />
+            <span>in your own</span>
+            <br />
+            <em>rhythm.</em>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="hero-description">
+            A kinder way to build healthy habits. Get beginner-friendly
+            movement and food ideas that fit your life—not someone else&apos;s
+            idea of perfect.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a className="primary-button" href="#how-it-works">
+            Let&apos;s find your starting point <ArrowIcon />
           </a>
         </div>
-      </main>
-    </div>
+
+        <div className="hero-preview">
+          <PlanPreview />
+        </div>
+      </section>
+
+      <section className="how-section" id="how-it-works" aria-labelledby="how-title">
+        <div className="section-heading">
+          <p className="eyebrow">A plan that starts with you</p>
+          <h2 id="how-title">Small steps. <span>Your kind of progress.</span></h2>
+          <p>We&apos;ll help you find a routine that feels realistic, flexible, and yours.</p>
+        </div>
+        <div className="step-grid">
+          {steps.map((step) => (
+            <article className="step-card" key={step.number}>
+              <span className="step-number">{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </article>
+          ))}
+        </div>
+        <p className="privacy-note">
+           Your answers help personalize your suggestions. You can update them anytime.
+        </p>
+      </section>
+
+      <footer className="site-footer">
+        <a className="brand footer-brand" href="#" aria-label="Goodform home">
+          <span className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 26s-10-5.8-10-13a5.5 5.5 0 0 1 10-3.2A5.5 5.5 0 0 1 26 13c0 7.2-10 13-10 13Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M9 16h4l2-4 3 8 2-4h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <span>goodform</span>
+        </a>
+        <p>Wellness, without the all-or-nothing.</p>
+      </footer>
+    </main>
   );
 }
