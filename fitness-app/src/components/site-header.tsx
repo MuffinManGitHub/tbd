@@ -3,7 +3,7 @@ import { BrandLogo } from "./brand-logo";
 
 const navLinks = [
   { href: "#how-it-works", label: "How it works" },
-  { href: "#whats-included", label: "What's included" },
+  { href: "#whats-included", label: "Features" },
 ];
 
 export function SiteHeader() {

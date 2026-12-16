@@ -34,10 +34,10 @@ export function PlanPreview() {
               Your Goodform plan
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-              A balanced week
+              Week 1
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              A realistic place to begin
+              Beginner · Full body
             </p>
           </div>
           <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
@@ -129,7 +129,7 @@ export function PlanPreview() {
               Meal inspiration
             </span>
             <span className="text-sm text-foreground">
-              Simple ideas matched to your preferences
+              7 meal suggestions for this week
             </span>
           </div>
         </div>

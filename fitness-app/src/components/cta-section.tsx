@@ -12,19 +12,17 @@ export function CtaSection() {
           id="cta-title"
           className="max-w-2xl text-4xl font-semibold tracking-tight text-primary-foreground text-balance md:text-5xl"
         >
-          Ready to start{" "}
-          <span className="font-serif font-normal italic text-accent-soft">
-            where you are?
-          </span>
+          Create your first weekly plan
         </h2>
         <p className="mt-4 max-w-md text-lg leading-relaxed text-primary-foreground/75 text-pretty">
-          Answer a few easy questions and get a first week that feels doable.
+          Complete the questionnaire to generate a workout schedule and meal
+          suggestions.
         </p>
         <a
           href="#how-it-works"
           className="group mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-card px-6 text-sm font-medium text-primary transition-all hover:-translate-y-0.5 hover:bg-background"
         >
-          Let&apos;s find your starting point
+          Get started
           <ArrowRight
             aria-hidden="true"
             className="size-4 transition-transform group-hover:translate-x-0.5"

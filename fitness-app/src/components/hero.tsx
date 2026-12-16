@@ -2,9 +2,9 @@ import { ArrowRight, Check } from "lucide-react";
 import { PlanPreview } from "./plan-preview";
 
 const reassurances = [
-  "Beginner-friendly",
-  "Sessions from 15 minutes",
-  "Adjust anytime",
+  "Beginner level workouts",
+  "15–25 minute sessions",
+  "Editable weekly schedule",
 ];
 
 export function Hero() {
@@ -16,23 +16,21 @@ export function Hero() {
       <div className="flex flex-col items-start animate-rise">
         <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-          A little more you, every day
+          Fitness and nutrition planner
         </p>
 
         <h1
           id="hero-title"
           className="mt-6 text-5xl font-semibold leading-none tracking-tighter text-foreground text-balance sm:text-6xl lg:text-7xl"
         >
-          Feel good <span className="text-sage">in your own</span>{" "}
-          <span className="font-serif font-normal italic text-accent">
-            rhythm.
-          </span>
+          Weekly workout plans{" "}
+          <span className="text-sage">and meal ideas.</span>
         </h1>
 
         <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground text-pretty">
-          A kinder way to build healthy habits. Get beginner-friendly movement
-          and food ideas that fit your life—not someone else&apos;s idea of
-          perfect.
+          Goodform builds a personalized weekly schedule of strength, cardio,
+          and mobility sessions, plus meal suggestions based on your dietary
+          preferences.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -40,7 +38,7 @@ export function Hero() {
             href="#get-started"
             className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary-hover"
           >
-            Find your starting point
+            Create your plan
             <ArrowRight
               aria-hidden="true"
               className="size-4 transition-transform group-hover:translate-x-0.5"

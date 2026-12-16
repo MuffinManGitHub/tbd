@@ -15,9 +15,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Goodform | Wellness, without the all-or-nothing",
+  title: "Goodform | Weekly workout plans and meal ideas",
   description:
-    "Build healthy habits at your own pace with beginner-friendly movement and food ideas that fit your life.",
+    "Goodform generates personalized weekly workout schedules and meal suggestions, with session tracking, check-ins, and editable preferences.",
 };
 
 export const viewport: Viewport = {
