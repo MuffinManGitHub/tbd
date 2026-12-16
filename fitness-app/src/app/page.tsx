@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const steps = [
   {
     number: "01",
@@ -139,9 +141,9 @@ export default function Home() {
         </a>
         <nav className="header-nav" aria-label="Main navigation">
           <a href="#how-it-works">How it works</a>
-          <a className="nav-cta" href="#how-it-works">
+          <Link className="nav-cta" href="/recommendation">
             Find your starting point <ArrowIcon />
-          </a>
+          </Link>
         </nav>
       </header>
 
@@ -160,9 +162,9 @@ export default function Home() {
             movement and food ideas that fit your life—not someone else&apos;s
             idea of perfect.
           </p>
-          <a className="primary-button" href="#how-it-works">
-            Let&apos;s find your starting point <ArrowIcon />
-          </a>
+          <Link className="primary-button" href="/recommendation">
+            Find your starting point <ArrowIcon />
+          </Link>
         </div>
 
         <div className="hero-preview">

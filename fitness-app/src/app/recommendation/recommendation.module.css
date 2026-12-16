@@ -1,0 +1,252 @@
+.questionnairePage {
+  min-height: 100vh;
+}
+
+.questionnaireHeader {
+  max-width: 1090px;
+}
+
+.questionnaireBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #647267;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 160ms ease;
+}
+
+.questionnaireBack:hover {
+  color: var(--green);
+}
+
+.questionnaireBack span {
+  font-size: 18px;
+}
+
+.questionnaireContent {
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 68px 0 80px;
+}
+
+.questionnaireEyebrow {
+  justify-content: center;
+}
+
+.questionnaireTitle {
+  margin: 15px 0 10px;
+  color: #283b2f;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1.12;
+  text-align: center;
+}
+
+.questionnaireIntro {
+  max-width: 510px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+  text-align: center;
+}
+
+.questionnaireForm {
+  margin-top: 40px;
+}
+
+.choiceGroup {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choiceGroup + .choiceGroup {
+  margin-top: 32px;
+}
+
+.choiceGroup legend {
+  width: 100%;
+  margin-bottom: 13px;
+  color: #34483a;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.choiceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.choiceCard {
+  min-height: 124px;
+  padding: 17px 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: var(--foreground);
+  background: var(--paper);
+  border: 1px solid #e4e8df;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.choiceCard:hover {
+  border-color: #b7c5b4;
+}
+
+.choiceCard:has(input:checked) {
+  background: #f0f4ed;
+  border-color: #68836a;
+  box-shadow: 0 0 0 1px #68836a;
+}
+
+.choiceCard input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.choiceCard input:focus-visible {
+  outline: 3px solid #d78355;
+  outline-offset: 3px;
+}
+
+.choiceIndicator {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  border: 1px solid #aeb9ac;
+  border-radius: 50%;
+}
+
+.choiceCard:has(input:checked) .choiceIndicator {
+  border: 5px solid var(--green);
+  background: white;
+}
+
+.choiceCard:has(input:focus-visible) {
+  outline: 3px solid #d78355;
+  outline-offset: 3px;
+}
+
+.choiceCopy {
+  display: grid;
+  gap: 7px;
+}
+
+.choiceCopy strong {
+  color: #34463a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.choiceCopy > span {
+  color: #738075;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.dropdownCard {
+  min-height: 94px;
+  padding: 17px 18px;
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--foreground);
+  background: var(--paper);
+  border: 1px solid #e4e8df;
+  border-radius: 8px;
+}
+
+.dropdownCopy {
+  display: grid;
+  gap: 7px;
+}
+
+.dropdownCopy strong {
+  color: #34463a;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dropdownCopy > span {
+  color: #738075;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.dropdownCard select {
+  min-width: 128px;
+  padding: 10px 12px;
+  color: var(--foreground);
+  background: var(--paper);
+  border: 1px solid #d5ddd3;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.dropdownCard select:focus-visible {
+  outline: 3px solid #d78355;
+  outline-offset: 3px;
+}
+
+.questionnaireNote {
+  margin: 26px 0 0;
+  color: #728074;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.continueButton {
+  margin: 24px auto 0;
+  cursor: pointer;
+}
+
+.continueButton:focus-visible {
+  outline: 3px solid #d78355;
+  outline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+  .questionnaireContent {
+    width: calc(100% - 40px);
+    padding: 48px 0 60px;
+  }
+
+  .choiceGrid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .choiceCard {
+    min-height: 0;
+    padding: 15px;
+  }
+
+  .dropdownCard {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .dropdownCard select {
+    width: 100%;
+  }
+}
