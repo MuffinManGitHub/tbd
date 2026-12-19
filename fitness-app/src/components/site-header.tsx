@@ -25,7 +25,7 @@ export function SiteHeader() {
             ))}
           </ul>
           <a
-            href="#get-started"
+            href="/recommendation"
             className="group inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             Get started

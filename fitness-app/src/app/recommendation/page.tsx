@@ -1,4 +1,10 @@
+"use client";
+
+import type { FormEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { BrandLogo } from "../../components/brand-logo";
 import styles from "./recommendation.module.css";
 
 const goals = [
@@ -79,29 +85,24 @@ function ChoiceGroup({
 }
 
 export default function RecommendationPage() {
+  const [answers, setAnswers] = useState<Record<string, string> | null>(null);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+    setAnswers({
+      goal: String(formData.get("goal") ?? ""),
+      experience: String(formData.get("experience") ?? ""),
+      daysPerWeek: String(formData.get("daysPerWeek") ?? ""),
+      workoutLocation: String(formData.get("workoutLocation") ?? ""),
+    });
+  }
+
   return (
     <main className={styles.questionnairePage}>
       <header className={`site-header ${styles.questionnaireHeader}`}>
-        <Link className="brand" href="/" aria-label="Goodform home">
-          <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path
-                d="M16 26s-10-5.8-10-13a5.5 5.5 0 0 1 10-3.2A5.5 5.5 0 0 1 26 13c0 7.2-10 13-10 13Z"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M9 16h4l2-4 3 8 2-4h3"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
-          <span>goodform</span>
-        </Link>
+        <BrandLogo href="/" />
         <Link className={styles.questionnaireBack} href="/">
           <span aria-hidden="true">←</span> Back
         </Link>
@@ -110,83 +111,86 @@ export default function RecommendationPage() {
       <section className={styles.questionnaireContent} aria-labelledby="questionnaire-title">
         <p className={`eyebrow ${styles.questionnaireEyebrow}`}>YOUR STARTING POINT · 01 OF 03</p>
         <h1 className={styles.questionnaireTitle} id="questionnaire-title">
-          Let’s make this about you.
+          {answers ? "You’re ready to get started." : "Let’s make this about you."}
         </h1>
         <p className={styles.questionnaireIntro}>
-          A couple of quick questions will help us shape a plan that feels right
-          for you. There are no wrong answers.
+          {answers
+            ? "Your starting point has been saved for this session."
+            : "A couple of quick questions will help us shape a plan that feels right for you. There are no wrong answers."}
         </p>
 
-        <form className={styles.questionnaireForm}>
-          <ChoiceGroup
-            name="goal"
-            legend="What would you like to focus on?"
-            choices={goals}
-          />
-          <ChoiceGroup
-            name="experience"
-            legend="How would you describe your exercise experience?"
-            choices={experienceLevels}
-          />
-          <fieldset className={styles.choiceGroup}>
-            <legend>How many days a week are you available to work out?</legend>
-            <label className={styles.dropdownCard}>
-              <span className={styles.dropdownCopy}>
-                <strong>Days per week</strong>
-                <span>Choose how often you’re available.</span>
-              </span>
-              <select
-                aria-label="Days available per week"
-                name="daysPerWeek"
-                defaultValue=""
-                required
-              >
-                <option value="" disabled>
-                  Select days
-                </option>
-                {Array.from({ length: 7 }, (_, index) => {
-                  const days = index + 1;
-
-                  return (
-                    <option key={days} value={days}>
-                      {days} {days === 1 ? "day" : "days"}
-                    </option>
-                  );
-                })}
-              </select>
-            </label>
-          </fieldset>
-          <ChoiceGroup
-            name="workoutLocation"
-            legend="Where will you be working out?"
-            choices={workoutLocations}
-          />
-          <button
-            className={`primary-button ${styles.continueButton}`}
-            type="submit"
-          >
-            Continue
-            <svg
-              aria-hidden="true"
-              className="arrow-icon"
-              viewBox="0 0 20 20"
-              fill="none"
+        {answers ? (
+          <div className={styles.submissionComplete} role="status" aria-live="polite">
+            <p>
+              <strong>{answers.daysPerWeek}</strong>{" "}
+              {answers.daysPerWeek === "1" ? "day" : "days"} per week
+            </p>
+            <button
+              className={styles.continueButton}
+              type="button"
+              onClick={() => setAnswers(null)}
             >
-              <path
-                d="M4.167 10h11.666M10 4.167 15.833 10 10 15.833"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+              Edit answers
+            </button>
+          </div>
+        ) : (
+          <>
+            <form className={styles.questionnaireForm} onSubmit={handleSubmit}>
+              <ChoiceGroup
+                name="goal"
+                legend="What would you like to focus on?"
+                choices={goals}
               />
-            </svg>
-          </button>
-        </form>
+              <ChoiceGroup
+                name="experience"
+                legend="How would you describe your exercise experience?"
+                choices={experienceLevels}
+              />
+              <fieldset className={styles.choiceGroup}>
+                <legend>How many days a week are you available to work out?</legend>
+                <label className={styles.dropdownCard}>
+                  <span className={styles.dropdownCopy}>
+                    <strong>Days per week</strong>
+                    <span>Choose how often you’re available.</span>
+                  </span>
+                  <select
+                    aria-label="Days available per week"
+                    name="daysPerWeek"
+                    defaultValue=""
+                    required
+                  >
+                    <option value="" disabled>
+                      Select days
+                    </option>
+                    {Array.from({ length: 7 }, (_, index) => {
+                      const days = index + 1;
 
-        <p className={styles.questionnaireNote}>
-          Your answers help personalize your suggestions. You can update them
-          anytime.
-        </p>
+                      return (
+                        <option key={days} value={days}>
+                          {days} {days === 1 ? "day" : "days"}
+                        </option>
+                      );
+                    })}
+                  </select>
+                </label>
+              </fieldset>
+              <ChoiceGroup
+                name="workoutLocation"
+                legend="Where will you be working out?"
+                choices={workoutLocations}
+              />
+              <button className={styles.continueButton} type="submit">
+                Continue
+                <ArrowRight aria-hidden="true" className={styles.continueIcon} />
+              </button>
+            </form>
+
+            <p className={styles.questionnaireNote}>
+              Your answers help personalize your suggestions. You can update them
+              anytime.
+            </p>
+          </>
+        )}
       </section>
     </main>
   );

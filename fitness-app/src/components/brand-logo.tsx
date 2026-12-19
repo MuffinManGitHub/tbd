@@ -1,11 +1,12 @@
 type BrandLogoProps = {
   className?: string;
+  href?: string;
 };
 
-export function BrandLogo({ className = "" }: BrandLogoProps) {
+export function BrandLogo({ className = "", href = "#" }: BrandLogoProps) {
   return (
     <a
-      href="#"
+      href={href}
       aria-label="Goodform home"
       className={`inline-flex items-center gap-2.5 text-xl font-semibold tracking-tight text-foreground ${className}`}
     >

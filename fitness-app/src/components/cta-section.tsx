@@ -19,7 +19,7 @@ export function CtaSection() {
           suggestions.
         </p>
         <a
-          href="#how-it-works"
+          href="/recommendation"
           className="group mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-card px-6 text-sm font-medium text-primary transition-all hover:-translate-y-0.5 hover:bg-background"
         >
           Get started

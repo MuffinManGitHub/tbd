@@ -3,7 +3,13 @@
 }
 
 .questionnaireHeader {
+  width: 100%;
   max-width: 1090px;
+  margin: 0 auto;
+  padding: 24px 32px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .questionnaireBack {
@@ -47,7 +53,7 @@
 .questionnaireIntro {
   max-width: 510px;
   margin: 0 auto;
-  color: var(--muted);
+  color: #283b2f;
   font-size: 14px;
   line-height: 1.75;
   text-align: center;
@@ -123,6 +129,7 @@
 }
 
 .choiceIndicator {
+  position: relative;
   width: 17px;
   height: 17px;
   flex: 0 0 auto;
@@ -132,8 +139,25 @@
 }
 
 .choiceCard:has(input:checked) .choiceIndicator {
-  border: 5px solid var(--green);
+  border-color: var(--primary);
   background: white;
+}
+
+.choiceIndicator::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  content: "";
+  background: var(--primary);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.choiceCard:has(input:checked) .choiceIndicator::after {
+  opacity: 1;
 }
 
 .choiceCard:has(input:focus-visible) {
@@ -216,16 +240,61 @@
 }
 
 .continueButton {
+  min-height: 48px;
   margin: 24px auto 0;
+  padding: 0 22px;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--primary);
+  background: var(--card);
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.continueButton:hover {
+  color: var(--primary-foreground);
+  background: var(--primary);
+  transform: translateY(-1px);
 }
 
 .continueButton:focus-visible {
-  outline: 3px solid #d78355;
-  outline-offset: 4px;
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.continueIcon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.submissionComplete {
+  margin-top: 40px;
+  padding: 24px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid #e4e8df;
+  border-radius: 8px;
+}
+
+.submissionComplete p {
+  margin: 0;
+  color: #34483a;
+  font-size: 16px;
 }
 
 @media (max-width: 650px) {
+  .questionnaireHeader {
+    padding: 20px 20px 0;
+  }
+
   .questionnaireContent {
     width: calc(100% - 40px);
     padding: 48px 0 60px;

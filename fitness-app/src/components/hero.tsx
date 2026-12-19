@@ -14,10 +14,6 @@ export function Hero() {
       className="mx-auto grid max-w-6xl items-center gap-14 px-5 pt-14 pb-20 md:px-8 md:pt-20 md:pb-28 lg:grid-cols-2 lg:gap-16"
     >
       <div className="flex flex-col items-start animate-rise">
-        <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-          Fitness and nutrition planner
-        </p>
 
         <h1
           id="hero-title"
@@ -35,7 +31,7 @@ export function Hero() {
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a
-            href="#get-started"
+            href="/recommendation"
             className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary-hover"
           >
             Create your plan
