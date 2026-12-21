@@ -34,6 +34,12 @@ export type Exercise = {
   instructions: string;
 };
 
+export type ExercisePreferences = {
+  goal: TrainingGoal;
+  experience: ExperienceLevel;
+  location: ExerciseLocation;
+};
+
 export const exerciseCatalog = [
   {
     id: "bodyweight-squat",
@@ -322,3 +328,16 @@ export const exerciseCatalog = [
       "Rest one heel on a low, stable surface, keep your back long, hinge forward slightly, then switch sides.",
   },
 ] as const satisfies readonly Exercise[];
+
+export function getEligibleExercises({
+  goal,
+  experience,
+  location,
+}: ExercisePreferences) {
+  return exerciseCatalog.filter(
+    (exercise) =>
+      exercise.goals.some((tag) => tag === goal) &&
+      exercise.experienceLevels.some((level) => level === experience) &&
+      exercise.locations.some((exerciseLocation) => exerciseLocation === location),
+  );
+}
