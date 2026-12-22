@@ -22,6 +22,8 @@ const equipmentLabels: Record<ExerciseEquipment, string> = {
   "stable-surface": "Stable surface",
   step: "Step or stair",
   dumbbells: "Dumbbells",
+  barbell: "Barbell",
+  "pull-up-bar": "Pull-up bar",
   "leg-press-machine": "Leg press machine",
   "cable-machine": "Cable machine",
   "stationary-bike": "Stationary bike",

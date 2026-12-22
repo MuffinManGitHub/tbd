@@ -4,25 +4,15 @@ import { BrandLogo } from "../../components/brand-logo";
 import { SiteFooter } from "../../components/site-footer";
 import {
   getEligibleExercises,
-  type Exercise,
   type ExerciseLocation,
   type ExperienceLevel,
   type TrainingGoal,
 } from "../../lib/exercise-catalog";
-
-type PlanSearchParams = {
-  goal?: string | string[];
-  experience?: string | string[];
-  daysPerWeek?: string | string[];
-  workoutLocation?: string | string[];
-};
-
-type PlanPreferences = {
-  goal: TrainingGoal;
-  experience: ExperienceLevel;
-  daysPerWeek: number;
-  workoutLocation: ExerciseLocation;
-};
+import {
+  parsePlanPreferences,
+  distributeExercises,
+  type PlanSearchParams,
+} from "../../lib/plan-preferences";
 
 const goalLabels: Record<TrainingGoal, string> = {
   "build-muscle": "Build muscle",
@@ -47,68 +37,6 @@ const categoryLabels = {
   mobility: "Mobility",
 } as const;
 
-function getSingleValue(value: string | string[] | undefined) {
-  return typeof value === "string" ? value : null;
-}
-
-function isTrainingGoal(value: string | null): value is TrainingGoal {
-  return (
-    value === "build-muscle" ||
-    value === "lose-weight" ||
-    value === "maintain"
-  );
-}
-
-function isExperienceLevel(value: string | null): value is ExperienceLevel {
-  return (
-    value === "beginner" ||
-    value === "intermediate" ||
-    value === "advanced"
-  );
-}
-
-function isExerciseLocation(value: string | null): value is ExerciseLocation {
-  return value === "home" || value === "gym";
-}
-
-function parsePlanPreferences(
-  searchParams: PlanSearchParams,
-): PlanPreferences | null {
-  const goal = getSingleValue(searchParams.goal);
-  const experience = getSingleValue(searchParams.experience);
-  const daysPerWeek = getSingleValue(searchParams.daysPerWeek);
-  const workoutLocation = getSingleValue(searchParams.workoutLocation);
-
-  if (
-    !isTrainingGoal(goal) ||
-    !isExperienceLevel(experience) ||
-    !isExerciseLocation(workoutLocation) ||
-    !daysPerWeek ||
-    !/^[1-7]$/.test(daysPerWeek)
-  ) {
-    return null;
-  }
-
-  return {
-    goal,
-    experience,
-    daysPerWeek: Number(daysPerWeek),
-    workoutLocation,
-  };
-}
-
-function distributeExercises(exercises: readonly Exercise[], sessionCount: number) {
-  const sessions = Array.from({ length: sessionCount }, (_, index) => ({
-    number: index + 1,
-    exercises: [] as Exercise[],
-  }));
-
-  exercises.forEach((exercise, index) => {
-    sessions[index % sessionCount].exercises.push(exercise);
-  });
-
-  return sessions;
-}
 
 export default function PlanPage({
   searchParams,

@@ -136,7 +136,11 @@ function RecommendationContent() {
           for you. There are no wrong answers.
         </p>
 
-        <form className={styles.questionnaireForm} onSubmit={handleSubmit}>
+        <form
+          key={searchParams.toString()}
+          className={styles.questionnaireForm}
+          onSubmit={handleSubmit}
+        >
           <ChoiceGroup
             name="goal"
             legend="What would you like to focus on?"
