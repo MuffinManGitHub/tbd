@@ -12,6 +12,7 @@ import {
   parsePlanPreferences,
   distributeExercises,
   type PlanSearchParams,
+  type WorkoutSplit,
 } from "../../lib/plan-preferences";
 
 const goalLabels: Record<TrainingGoal, string> = {
@@ -29,6 +30,13 @@ const experienceLabels: Record<ExperienceLevel, string> = {
 const locationLabels: Record<ExerciseLocation, string> = {
   home: "At home",
   gym: "At the gym",
+};
+
+const workoutSplitLabels: Record<WorkoutSplit, string> = {
+  "full-body": "Full body",
+  "upper-lower": "Upper / lower",
+  "push-pull-legs": "Push / pull / legs",
+  "body-part": "Body-part split",
 };
 
 const categoryLabels = {
@@ -90,6 +98,9 @@ async function PlanHeader({
       experience: preferences.experience,
       daysPerWeek: String(preferences.daysPerWeek),
       workoutLocation: preferences.workoutLocation,
+      ...(preferences.workoutSplit
+        ? { workoutSplit: preferences.workoutSplit }
+        : {}),
     });
     editAnswersHref = `/recommendation?${values.toString()}`;
   }
@@ -162,7 +173,7 @@ async function PlanContent({
         </div>
       ) : (
         <div className="mx-auto mt-10 max-w-3xl">
-          <dl className="mb-8 grid gap-3 rounded-3xl border border-border bg-card p-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mb-8 grid gap-3 rounded-3xl border border-border bg-card p-5 text-sm sm:grid-cols-2 lg:grid-cols-5">
             <div>
               <dt className="text-muted-foreground">Goal</dt>
               <dd className="mt-1 font-semibold text-foreground">
@@ -186,6 +197,14 @@ async function PlanContent({
               <dd className="mt-1 font-semibold text-foreground">
                 {preferences.daysPerWeek}{" "}
                 {preferences.daysPerWeek === 1 ? "day" : "days"} per week
+              </dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">Workout split</dt>
+              <dd className="mt-1 font-semibold text-foreground">
+                {preferences.workoutSplit
+                  ? workoutSplitLabels[preferences.workoutSplit]
+                  : "Not selected"}
               </dd>
             </div>
           </dl>

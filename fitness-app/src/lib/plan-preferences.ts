@@ -5,11 +5,18 @@ import type {
   TrainingGoal,
 } from "./exercise-catalog";
 
+export type WorkoutSplit =
+  | "full-body"
+  | "upper-lower"
+  | "push-pull-legs"
+  | "body-part";
+
 export type PlanSearchParams = {
   goal?: string | string[];
   experience?: string | string[];
   daysPerWeek?: string | string[];
   workoutLocation?: string | string[];
+  workoutSplit?: string | string[];
 };
 
 export type PlanPreferences = {
@@ -17,6 +24,7 @@ export type PlanPreferences = {
   experience: ExperienceLevel;
   daysPerWeek: number;
   workoutLocation: ExerciseLocation;
+  workoutSplit: WorkoutSplit | null;
 };
 
 function getSingleValue(value: string | string[] | undefined) {
@@ -43,6 +51,15 @@ function isExerciseLocation(value: string | null): value is ExerciseLocation {
   return value === "home" || value === "gym";
 }
 
+function isWorkoutSplit(value: string | null): value is WorkoutSplit {
+  return (
+    value === "full-body" ||
+    value === "upper-lower" ||
+    value === "push-pull-legs" ||
+    value === "body-part"
+  );
+}
+
 export function parsePlanPreferences(
   searchParams: PlanSearchParams,
 ): PlanPreferences | null {
@@ -50,11 +67,13 @@ export function parsePlanPreferences(
   const experience = getSingleValue(searchParams.experience);
   const daysPerWeek = getSingleValue(searchParams.daysPerWeek);
   const workoutLocation = getSingleValue(searchParams.workoutLocation);
+  const workoutSplit = getSingleValue(searchParams.workoutSplit);
 
   if (
     !isTrainingGoal(goal) ||
     !isExperienceLevel(experience) ||
     !isExerciseLocation(workoutLocation) ||
+    (searchParams.workoutSplit !== undefined && !isWorkoutSplit(workoutSplit)) ||
     !daysPerWeek ||
     !/^[1-7]$/.test(daysPerWeek)
   ) {
@@ -66,6 +85,7 @@ export function parsePlanPreferences(
     experience,
     daysPerWeek: Number(daysPerWeek),
     workoutLocation,
+    workoutSplit: isWorkoutSplit(workoutSplit) ? workoutSplit : null,
   };
 }
 

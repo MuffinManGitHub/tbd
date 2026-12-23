@@ -25,6 +25,7 @@ describe("RecommendationPage query state", () => {
     searchParams = new URLSearchParams({
       goal: "lose-weight",
       daysPerWeek: "4",
+      workoutSplit: "upper-lower",
     });
 
     render(<RecommendationPage />);
@@ -34,6 +35,9 @@ describe("RecommendationPage query state", () => {
     );
     expect(screen.getByRole("combobox", { name: /days available/i })).toHaveValue(
       "4",
+    );
+    expect(screen.getByRole("combobox", { name: /workout split/i })).toHaveValue(
+      "upper-lower",
     );
   });
 

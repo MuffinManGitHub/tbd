@@ -56,6 +56,29 @@ const workoutLocations = [
   },
 ];
 
+const workoutSplits = [
+  {
+    value: "full-body",
+    label: "Full body",
+    description: "Train your whole body each workout.",
+  },
+  {
+    value: "upper-lower",
+    label: "Upper / lower",
+    description: "Alternate upper-body and lower-body workouts.",
+  },
+  {
+    value: "push-pull-legs",
+    label: "Push / pull / legs",
+    description: "Separate pushing, pulling, and leg workouts.",
+  },
+  {
+    value: "body-part",
+    label: "Body-part split",
+    description: "Focus on different muscle groups each workout.",
+  },
+] as const;
+
 function ChoiceGroup({
   name,
   legend,
@@ -99,6 +122,7 @@ function RecommendationContent() {
   const defaultExperience = searchParams.get("experience");
   const defaultDaysPerWeek = searchParams.get("daysPerWeek");
   const defaultWorkoutLocation = searchParams.get("workoutLocation");
+  const defaultWorkoutSplit = searchParams.get("workoutSplit");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -110,6 +134,7 @@ function RecommendationContent() {
       "experience",
       "daysPerWeek",
       "workoutLocation",
+      "workoutSplit",
     ]) {
       searchParams.set(field, String(formData.get(field) ?? ""));
     }
@@ -178,6 +203,30 @@ function RecommendationContent() {
                     </option>
                   );
                 })}
+              </select>
+            </label>
+          </fieldset>
+          <fieldset className={styles.choiceGroup}>
+            <legend>What would you like to target?</legend>
+            <label className={styles.dropdownCard}>
+              <span className={styles.dropdownCopy}>
+                <strong>Workout split</strong>
+                <span>Choose how you’d like to focus your workouts.</span>
+              </span>
+              <select
+                aria-label="Workout split"
+                name="workoutSplit"
+                defaultValue={defaultWorkoutSplit ?? ""}
+                required
+              >
+                <option value="" disabled>
+                  Select a workout split
+                </option>
+                {workoutSplits.map((split) => (
+                  <option key={split.value} value={split.value}>
+                    {split.label} — {split.description}
+                  </option>
+                ))}
               </select>
             </label>
           </fieldset>

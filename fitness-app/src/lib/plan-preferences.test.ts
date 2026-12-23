@@ -11,6 +11,7 @@ describe("parsePlanPreferences", () => {
     experience: "beginner",
     daysPerWeek: "3",
     workoutLocation: "home",
+    workoutSplit: "full-body",
   };
 
   it("accepts valid 1-7 day preferences", () => {
@@ -52,6 +53,25 @@ describe("parsePlanPreferences", () => {
         workoutLocation: undefined,
       }),
     ).toBeNull();
+    expect(
+      parsePlanPreferences({
+        ...validParams,
+        workoutSplit: "unknown",
+      }),
+    ).toBeNull();
+  });
+
+  it("continues to accept older links without a workout split", () => {
+    expect(
+      parsePlanPreferences({
+        goal: validParams.goal,
+        experience: validParams.experience,
+        daysPerWeek: validParams.daysPerWeek,
+        workoutLocation: validParams.workoutLocation,
+      }),
+    ).toMatchObject({
+      workoutSplit: null,
+    });
   });
 });
 
