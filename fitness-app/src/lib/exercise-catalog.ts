@@ -254,6 +254,32 @@ export const exerciseCatalog = [
       "Hold light dumbbells at your sides, raise your arms out to about shoulder height with a soft elbow bend, then lower slowly.",
   },
   {
+    id: "dumbbell-biceps-curl",
+    name: "Dumbbell biceps curl",
+    category: "strength",
+    movementPattern: "pull",
+    targetMuscles: ["Biceps"],
+    equipment: ["dumbbells"],
+    locations: ["home", "gym"],
+    experienceLevels: ["beginner", "intermediate", "advanced"],
+    goals: ["build-muscle", "maintain"],
+    instructions:
+      "Stand tall with a dumbbell in each hand, curl the weights toward your shoulders without swinging, then lower them slowly.",
+  },
+  {
+    id: "dumbbell-triceps-extension",
+    name: "Dumbbell triceps extension",
+    category: "strength",
+    movementPattern: "push",
+    targetMuscles: ["Triceps"],
+    equipment: ["dumbbells"],
+    locations: ["home", "gym"],
+    experienceLevels: ["beginner", "intermediate", "advanced"],
+    goals: ["build-muscle", "maintain"],
+    instructions:
+      "Hold one light dumbbell overhead with both hands, bend your elbows to lower it behind your head, then straighten your arms with control.",
+  },
+  {
     id: "dumbbell-goblet-squat",
     name: "Dumbbell goblet squat",
     category: "strength",

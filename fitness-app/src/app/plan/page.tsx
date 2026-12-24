@@ -9,8 +9,9 @@ import {
   type TrainingGoal,
 } from "../../lib/exercise-catalog";
 import {
+  createWeeklySchedule,
+  getWorkoutSessionTitle,
   parsePlanPreferences,
-  distributeExercises,
   type PlanSearchParams,
   type WorkoutSplit,
 } from "../../lib/plan-preferences";
@@ -131,9 +132,20 @@ async function PlanContent({
         location: preferences.workoutLocation,
       })
     : [];
-  const sessions = preferences
-    ? distributeExercises(exercises, preferences.daysPerWeek)
+  const schedule = preferences
+    ? createWeeklySchedule(
+        exercises,
+        preferences.daysPerWeek,
+        preferences.workoutSplit ?? "full-body",
+      )
     : [];
+  const workoutDays = schedule.flatMap((day) =>
+    day.workout ? [{ day: day.day, workout: day.workout }] : [],
+  );
+  const scheduledExerciseCount = workoutDays.reduce(
+    (count, day) => count + day.workout.exercises.length,
+    0,
+  );
 
   return (
     <section
@@ -220,39 +232,37 @@ async function PlanContent({
           ) : (
             <>
               <p className="mb-5 text-sm text-muted-foreground">
-                {exercises.length} matching{" "}
-                {exercises.length === 1 ? "exercise" : "exercises"} across{" "}
-                {sessions.length}{" "}
-                {sessions.length === 1 ? "session" : "sessions"}
+                {scheduledExerciseCount} selected{" "}
+                {scheduledExerciseCount === 1 ? "exercise" : "exercises"} on{" "}
+                {workoutDays.length} workout{" "}
+                {workoutDays.length === 1 ? "day" : "days"} this week
               </p>
               <div className="space-y-5">
-                {sessions.map((session) => (
+                {workoutDays.map(({ day, workout }) => (
                   <section
-                    aria-labelledby={`session-${session.number}`}
+                    aria-labelledby={`day-${day.toLowerCase()}`}
                     className="rounded-3xl border border-border bg-card p-5 md:p-7"
-                    key={session.number}
+                    key={day}
                   >
-                    <div className="mb-4 flex items-baseline justify-between gap-4">
+                    <div className="mb-4">
                       <h2
                         className="text-xl font-semibold text-foreground"
-                        id={`session-${session.number}`}
+                        id={`day-${day.toLowerCase()}`}
                       >
-                        Session {session.number}
+                        {day} ·{" "}
+                        {getWorkoutSessionTitle(
+                          preferences.workoutSplit ?? "full-body",
+                          workout.number - 1,
+                        )}
                       </h2>
-                      <span className="text-sm text-muted-foreground">
-                        {session.exercises.length}{" "}
-                        {session.exercises.length === 1
-                          ? "exercise"
-                          : "exercises"}
-                      </span>
                     </div>
-                    {session.exercises.length === 0 ? (
+                    {workout.exercises.length === 0 ? (
                       <p className="text-sm text-muted-foreground">
-                        No matching exercises assigned to this session.
+                        No matching exercises for this workout.
                       </p>
                     ) : (
                       <ul className="divide-y divide-border">
-                        {session.exercises.map((exercise) => (
+                        {workout.exercises.map((exercise) => (
                           <li
                             className="py-4 first:pt-0 last:pb-0"
                             key={exercise.id}
