@@ -25,6 +25,8 @@ const equipmentLabels: Record<ExerciseEquipment, string> = {
   barbell: "Barbell",
   "pull-up-bar": "Pull-up bar",
   "leg-press-machine": "Leg press machine",
+  "leg-extension-machine": "Leg extension machine",
+  "leg-curl-machine": "Leg curl machine",
   "cable-machine": "Cable machine",
   "stationary-bike": "Stationary bike",
   treadmill: "Treadmill",

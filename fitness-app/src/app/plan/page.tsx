@@ -97,11 +97,8 @@ async function PlanHeader({
     const values = new URLSearchParams({
       goal: preferences.goal,
       experience: preferences.experience,
-      daysPerWeek: String(preferences.daysPerWeek),
       workoutLocation: preferences.workoutLocation,
-      ...(preferences.workoutSplit
-        ? { workoutSplit: preferences.workoutSplit }
-        : {}),
+      workoutSplit: preferences.workoutSplit,
     });
     editAnswersHref = `/recommendation?${values.toString()}`;
   }
@@ -133,15 +130,9 @@ async function PlanContent({
       })
     : [];
   const schedule = preferences
-    ? createWeeklySchedule(
-        exercises,
-        preferences.daysPerWeek,
-        preferences.workoutSplit ?? "full-body",
-      )
+    ? createWeeklySchedule(exercises, preferences.workoutSplit)
     : [];
-  const workoutDays = schedule.flatMap((day) =>
-    day.workout ? [{ day: day.day, workout: day.workout }] : [],
-  );
+  const workoutDays = schedule;
   const scheduledExerciseCount = workoutDays.reduce(
     (count, day) => count + day.workout.exercises.length,
     0,
@@ -185,7 +176,7 @@ async function PlanContent({
         </div>
       ) : (
         <div className="mx-auto mt-10 max-w-3xl">
-          <dl className="mb-8 grid gap-3 rounded-3xl border border-border bg-card p-5 text-sm sm:grid-cols-2 lg:grid-cols-5">
+          <dl className="mb-8 grid gap-3 rounded-3xl border border-border bg-card p-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <dt className="text-muted-foreground">Goal</dt>
               <dd className="mt-1 font-semibold text-foreground">
@@ -205,18 +196,9 @@ async function PlanContent({
               </dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">Availability</dt>
-              <dd className="mt-1 font-semibold text-foreground">
-                {preferences.daysPerWeek}{" "}
-                {preferences.daysPerWeek === 1 ? "day" : "days"} per week
-              </dd>
-            </div>
-            <div>
               <dt className="text-muted-foreground">Workout split</dt>
               <dd className="mt-1 font-semibold text-foreground">
-                {preferences.workoutSplit
-                  ? workoutSplitLabels[preferences.workoutSplit]
-                  : "Not selected"}
+                {workoutSplitLabels[preferences.workoutSplit]}
               </dd>
             </div>
           </dl>
@@ -251,7 +233,7 @@ async function PlanContent({
                       >
                         {day} ·{" "}
                         {getWorkoutSessionTitle(
-                          preferences.workoutSplit ?? "full-body",
+                          preferences.workoutSplit,
                           workout.number - 1,
                         )}
                       </h2>

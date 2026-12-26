@@ -14,7 +14,6 @@ export type WorkoutSplit =
 export type PlanSearchParams = {
   goal?: string | string[];
   experience?: string | string[];
-  daysPerWeek?: string | string[];
   workoutLocation?: string | string[];
   workoutSplit?: string | string[];
 };
@@ -22,9 +21,8 @@ export type PlanSearchParams = {
 export type PlanPreferences = {
   goal: TrainingGoal;
   experience: ExperienceLevel;
-  daysPerWeek: number;
   workoutLocation: ExerciseLocation;
-  workoutSplit: WorkoutSplit | null;
+  workoutSplit: WorkoutSplit;
 };
 
 export type WorkoutFocus =
@@ -51,20 +49,10 @@ export type Weekday =
   | "Saturday"
   | "Sunday";
 
-export type WeeklyScheduleDay = {
+export type WorkoutDay = {
   day: Weekday;
-  workout: WorkoutSession | null;
+  workout: WorkoutSession;
 };
-
-const weekdays: readonly Weekday[] = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-];
 
 const fullBodyFocus: readonly WorkoutFocus[] = [
   "chest",
@@ -94,9 +82,17 @@ const legFocus: readonly WorkoutFocus[] = ["legs", "core"];
 const bodyPartFocus: readonly (readonly WorkoutFocus[])[] = [
   ["chest", "triceps"],
   ["back", "biceps"],
-  ["shoulders", "core"],
-  ["legs", "core"],
+  ["shoulders"],
+  ["legs"],
+  ["biceps", "triceps", "core"],
 ];
+
+const workoutDaysBySplit: Record<WorkoutSplit, readonly Weekday[]> = {
+  "full-body": ["Monday", "Wednesday", "Friday"],
+  "upper-lower": ["Monday", "Tuesday", "Thursday", "Friday"],
+  "push-pull-legs": ["Monday", "Wednesday", "Friday"],
+  "body-part": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+};
 
 const muscleGroupByTarget: Record<string, WorkoutFocus> = {
   back: "back",
@@ -151,7 +147,6 @@ export function parsePlanPreferences(
 ): PlanPreferences | null {
   const goal = getSingleValue(searchParams.goal);
   const experience = getSingleValue(searchParams.experience);
-  const daysPerWeek = getSingleValue(searchParams.daysPerWeek);
   const workoutLocation = getSingleValue(searchParams.workoutLocation);
   const workoutSplit = getSingleValue(searchParams.workoutSplit);
 
@@ -159,9 +154,7 @@ export function parsePlanPreferences(
     !isTrainingGoal(goal) ||
     !isExperienceLevel(experience) ||
     !isExerciseLocation(workoutLocation) ||
-    (searchParams.workoutSplit !== undefined && !isWorkoutSplit(workoutSplit)) ||
-    !daysPerWeek ||
-    !/^[1-7]$/.test(daysPerWeek)
+    !isWorkoutSplit(workoutSplit)
   ) {
     return null;
   }
@@ -169,30 +162,9 @@ export function parsePlanPreferences(
   return {
     goal,
     experience,
-    daysPerWeek: Number(daysPerWeek),
     workoutLocation,
-    workoutSplit: isWorkoutSplit(workoutSplit) ? workoutSplit : null,
+    workoutSplit,
   };
-}
-
-export function distributeExercises(
-  exercises: readonly Exercise[],
-  sessionCount: number,
-) {
-  if (!Number.isInteger(sessionCount) || sessionCount < 1) {
-    return [];
-  }
-
-  const sessions = Array.from({ length: sessionCount }, (_, index) => ({
-    number: index + 1,
-    exercises: [] as Exercise[],
-  }));
-
-  exercises.forEach((exercise, index) => {
-    sessions[index % sessionCount].exercises.push(exercise);
-  });
-
-  return sessions;
 }
 
 function getSessionFocus(
@@ -268,70 +240,21 @@ export function getWorkoutSessionTitle(
     case "push-pull-legs":
       return ["Push", "Pull", "Legs"][sessionIndex % 3];
     case "body-part":
-      return "Body-part workout";
+      return ["Chest & triceps", "Back & biceps", "Shoulders", "Legs", "Arms"][
+        sessionIndex % bodyPartFocus.length
+      ];
   }
-}
-
-export function getWorkoutDayIndexes(workoutCount: number) {
-  if (
-    !Number.isInteger(workoutCount) ||
-    workoutCount < 1 ||
-    workoutCount > weekdays.length
-  ) {
-    return [];
-  }
-
-  let bestIndexes: number[] = [];
-  let bestScore = Number.POSITIVE_INFINITY;
-
-  for (let mask = 1; mask < 1 << weekdays.length; mask += 1) {
-    const indexes = weekdays
-      .map((_, index) => index)
-      .filter((index) => (mask & (1 << index)) !== 0);
-    if (indexes.length !== workoutCount) {
-      continue;
-    }
-
-    const gaps = indexes.map((index, position) => {
-      const next = indexes[(position + 1) % indexes.length];
-      return (next - index + weekdays.length) % weekdays.length;
-    });
-    const adjacentWorkoutDays = gaps.filter((gap) => gap === 1).length;
-    const hasBoundaryConsecutiveWorkouts =
-      indexes[0] === 0 && indexes[indexes.length - 1] === weekdays.length - 1;
-    const spacingPenalty = gaps.reduce(
-      (total, gap) => total + (gap * workoutCount - weekdays.length) ** 2,
-      0,
-    );
-    const score =
-      adjacentWorkoutDays * 1000 +
-      (hasBoundaryConsecutiveWorkouts ? 100 : 0) +
-      spacingPenalty;
-
-    if (score < bestScore) {
-      bestScore = score;
-      bestIndexes = indexes;
-    }
-  }
-
-  return bestIndexes;
 }
 
 export function createWeeklySchedule(
   exercises: readonly Exercise[],
-  workoutCount: number,
   split: WorkoutSplit,
-): WeeklyScheduleDay[] {
-  const sessions = createWorkoutSessions(exercises, workoutCount, split);
-  const workoutDays = new Map(
-    getWorkoutDayIndexes(workoutCount).map((dayIndex, sessionIndex) => [
-      dayIndex,
-      sessions[sessionIndex],
-    ]),
-  );
+): WorkoutDay[] {
+  const days = workoutDaysBySplit[split];
+  const sessions = createWorkoutSessions(exercises, days.length, split);
 
-  return weekdays.map((day, dayIndex) => ({
+  return days.map((day, index) => ({
     day,
-    workout: workoutDays.get(dayIndex) ?? null,
+    workout: sessions[index],
   }));
 }

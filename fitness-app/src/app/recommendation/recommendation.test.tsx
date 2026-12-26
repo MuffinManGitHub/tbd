@@ -24,7 +24,6 @@ describe("RecommendationPage query state", () => {
   it("preselects partial preferences passed for editing", async () => {
     searchParams = new URLSearchParams({
       goal: "lose-weight",
-      daysPerWeek: "4",
       workoutSplit: "upper-lower",
     });
 
@@ -33,9 +32,9 @@ describe("RecommendationPage query state", () => {
     await waitFor(() =>
       expect(screen.getByRole("radio", { name: /lose weight/i })).toBeChecked(),
     );
-    expect(screen.getByRole("combobox", { name: /days available/i })).toHaveValue(
-      "4",
-    );
+    expect(
+      screen.queryByRole("combobox", { name: /days available/i }),
+    ).not.toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: /workout split/i })).toHaveValue(
       "upper-lower",
     );

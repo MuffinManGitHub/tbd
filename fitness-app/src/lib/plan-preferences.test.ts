@@ -3,8 +3,6 @@ import { getEligibleExercises } from "./exercise-catalog";
 import {
   createWeeklySchedule,
   createWorkoutSessions,
-  distributeExercises,
-  getWorkoutDayIndexes,
   getWorkoutSessionTitle,
   parsePlanPreferences,
 } from "./plan-preferences";
@@ -13,23 +11,15 @@ describe("parsePlanPreferences", () => {
   const validParams = {
     goal: "build-muscle",
     experience: "beginner",
-    daysPerWeek: "3",
     workoutLocation: "home",
     workoutSplit: "full-body",
   };
 
-  it("accepts valid 1-7 day preferences", () => {
-    for (let day = 1; day <= 7; day += 1) {
-      expect(
-        parsePlanPreferences({
-          ...validParams,
-          daysPerWeek: String(day),
-        }),
-      ).toMatchObject({ daysPerWeek: day });
-    }
+  it("accepts complete goal, experience, location, and split preferences", () => {
+    expect(parsePlanPreferences(validParams)).toEqual(validParams);
   });
 
-  it("rejects unknown values and out-of-range availability", () => {
+  it("rejects unknown values and missing workout splits", () => {
     expect(
       parsePlanPreferences({
         ...validParams,
@@ -39,7 +29,7 @@ describe("parsePlanPreferences", () => {
     expect(
       parsePlanPreferences({
         ...validParams,
-        daysPerWeek: "8",
+        workoutSplit: undefined,
       }),
     ).toBeNull();
   });
@@ -65,21 +55,40 @@ describe("parsePlanPreferences", () => {
     ).toBeNull();
   });
 
-  it("continues to accept older links without a workout split", () => {
-    expect(
-      parsePlanPreferences({
-        goal: validParams.goal,
-        experience: validParams.experience,
-        daysPerWeek: validParams.daysPerWeek,
-        workoutLocation: validParams.workoutLocation,
-      }),
-    ).toMatchObject({
-      workoutSplit: null,
-    });
-  });
 });
 
 describe("exercise planning", () => {
+  it("includes new leg exercises for matching location and experience", () => {
+    const beginnerHome = getEligibleExercises({
+      goal: "build-muscle",
+      experience: "beginner",
+      location: "home",
+    });
+    const advancedHome = getEligibleExercises({
+      goal: "build-muscle",
+      experience: "advanced",
+      location: "home",
+    });
+    const advancedGym = getEligibleExercises({
+      goal: "build-muscle",
+      experience: "advanced",
+      location: "gym",
+    });
+
+    expect(beginnerHome.map(({ id }) => id)).toContain("supported-split-squat");
+    expect(beginnerHome.map(({ id }) => id)).not.toContain("pistol-squat-to-box");
+    expect(advancedHome.map(({ id }) => id)).toContain("pistol-squat-to-box");
+    expect(advancedHome.map(({ id }) => id)).not.toContain("leg-extension");
+    expect(advancedGym.map(({ id }) => id)).toEqual(
+      expect.arrayContaining([
+        "barbell-front-squat",
+        "barbell-romanian-deadlift",
+        "leg-extension",
+        "seated-leg-curl",
+      ]),
+    );
+  });
+
   it("returns no exercises for preferences outside the catalog", () => {
     expect(
       getEligibleExercises({
@@ -88,29 +97,6 @@ describe("exercise planning", () => {
         location: "home",
       }),
     ).toEqual([]);
-  });
-
-  it("creates one session for each available day, including empty sessions", () => {
-    const exercise = getEligibleExercises({
-      goal: "build-muscle",
-      experience: "beginner",
-      location: "home",
-    })[0];
-
-    expect(exercise).toBeDefined();
-
-    const sessions = distributeExercises([exercise], 7);
-    expect(sessions).toHaveLength(7);
-    expect(sessions.filter((session) => session.exercises.length === 0)).toHaveLength(
-      6,
-    );
-  });
-
-  it("does not distribute exercises to an invalid session count", () => {
-    expect(distributeExercises([], 0)).toEqual([]);
-    expect(distributeExercises([], 1.5)).toEqual([]);
-    expect(distributeExercises([], Number.POSITIVE_INFINITY)).toEqual([]);
-    expect(distributeExercises([], Number.NaN)).toEqual([]);
   });
 
   it("chooses full-body exercises by target group without duplicates in a session", () => {
@@ -216,9 +202,9 @@ describe("exercise planning", () => {
     ).toEqual([
       ["chest", "triceps"],
       ["back", "biceps"],
-      ["shoulders", "core"],
-      ["legs", "core"],
-      ["chest", "triceps"],
+      ["shoulders"],
+      ["legs"],
+      ["biceps", "triceps", "core"],
     ]);
 
     expect(
@@ -236,39 +222,27 @@ describe("exercise planning", () => {
       Array.from({ length: 5 }, (_, index) =>
         getWorkoutSessionTitle("body-part", index),
       ),
-    ).toEqual(Array(5).fill("Body-part workout"));
+    ).toEqual([
+      "Chest & triceps",
+      "Back & biceps",
+      "Shoulders",
+      "Legs",
+      "Arms",
+    ]);
   });
 
-  it("lays workouts out across weekdays with rest days and avoids consecutive days when possible", () => {
-    for (let workoutCount = 1; workoutCount <= 7; workoutCount += 1) {
-      const indexes = getWorkoutDayIndexes(workoutCount);
-      expect(indexes).toHaveLength(workoutCount);
-
-      const schedule = createWeeklySchedule([], workoutCount, "full-body");
-      expect(schedule.map((day) => day.day)).toEqual([
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ]);
-      expect(schedule.filter((day) => day.workout !== null)).toHaveLength(
-        workoutCount,
-      );
-      expect(schedule.filter((day) => day.workout === null)).toHaveLength(
-        7 - workoutCount,
-      );
-    }
-
-    for (let workoutCount = 1; workoutCount <= 3; workoutCount += 1) {
-      const indexes = new Set(getWorkoutDayIndexes(workoutCount));
-      for (const index of indexes) {
-        expect(indexes.has((index + 1) % 7)).toBe(false);
-      }
-    }
-
-    expect(getWorkoutDayIndexes(4)).not.toContain(6);
+  it("uses the fixed weekday schedule for each split", () => {
+    expect(
+      createWeeklySchedule([], "full-body").map(({ day }) => day),
+    ).toEqual(["Monday", "Wednesday", "Friday"]);
+    expect(
+      createWeeklySchedule([], "push-pull-legs").map(({ day }) => day),
+    ).toEqual(["Monday", "Wednesday", "Friday"]);
+    expect(
+      createWeeklySchedule([], "upper-lower").map(({ day }) => day),
+    ).toEqual(["Monday", "Tuesday", "Thursday", "Friday"]);
+    expect(
+      createWeeklySchedule([], "body-part").map(({ day }) => day),
+    ).toEqual(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]);
   });
 });

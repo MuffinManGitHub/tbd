@@ -120,7 +120,6 @@ function RecommendationContent() {
   const searchParams = useSearchParams();
   const defaultGoal = searchParams.get("goal");
   const defaultExperience = searchParams.get("experience");
-  const defaultDaysPerWeek = searchParams.get("daysPerWeek");
   const defaultWorkoutLocation = searchParams.get("workoutLocation");
   const defaultWorkoutSplit = searchParams.get("workoutSplit");
 
@@ -132,7 +131,6 @@ function RecommendationContent() {
     for (const field of [
       "goal",
       "experience",
-      "daysPerWeek",
       "workoutLocation",
       "workoutSplit",
     ]) {
@@ -178,34 +176,6 @@ function RecommendationContent() {
             choices={experienceLevels}
             defaultValue={defaultExperience}
           />
-          <fieldset className={styles.choiceGroup}>
-            <legend>How many days a week are you available to work out?</legend>
-            <label className={styles.dropdownCard}>
-              <span className={styles.dropdownCopy}>
-                <strong>Days per week</strong>
-                <span>Choose how often you’re available.</span>
-              </span>
-              <select
-                aria-label="Days available per week"
-                name="daysPerWeek"
-                defaultValue={defaultDaysPerWeek ?? ""}
-                required
-              >
-                <option value="" disabled>
-                  Select days
-                </option>
-                {Array.from({ length: 7 }, (_, index) => {
-                  const days = index + 1;
-
-                  return (
-                    <option key={days} value={days}>
-                      {days} {days === 1 ? "day" : "days"}
-                    </option>
-                  );
-                })}
-              </select>
-            </label>
-          </fieldset>
           <fieldset className={styles.choiceGroup}>
             <legend>What would you like to target?</legend>
             <label className={styles.dropdownCard}>

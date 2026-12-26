@@ -10,6 +10,8 @@ export type ExerciseEquipment =
   | "barbell"
   | "pull-up-bar"
   | "leg-press-machine"
+  | "leg-extension-machine"
+  | "leg-curl-machine"
   | "cable-machine"
   | "stationary-bike"
   | "treadmill";
@@ -148,6 +150,110 @@ export const exerciseCatalog = [
     goals: ["build-muscle", "maintain"],
     instructions:
       "Place your back foot on a stable low surface, lower into a split squat with control, then press through your front foot and switch sides.",
+  },
+  {
+    id: "supported-split-squat",
+    name: "Supported split squat",
+    category: "strength",
+    movementPattern: "lunge",
+    targetMuscles: ["Quads", "Glutes"],
+    equipment: ["stable-surface"],
+    locations: ["home", "gym"],
+    experienceLevels: ["beginner", "intermediate"],
+    goals: ["build-muscle", "lose-weight", "maintain"],
+    instructions:
+      "Stand in a staggered stance beside a stable support, hold it lightly for balance, lower within a comfortable range, then rise and switch sides.",
+  },
+  {
+    id: "lateral-lunge",
+    name: "Lateral lunge",
+    category: "strength",
+    movementPattern: "lunge",
+    targetMuscles: ["Quads", "Glutes", "Adductors"],
+    equipment: ["none"],
+    locations: ["home", "gym"],
+    experienceLevels: ["intermediate", "advanced"],
+    goals: ["build-muscle", "lose-weight", "maintain"],
+    instructions:
+      "Step out to one side, bend that knee while keeping the other leg long, then push through the bent leg to return and switch sides.",
+  },
+  {
+    id: "single-leg-romanian-deadlift",
+    name: "Single-leg Romanian deadlift",
+    category: "strength",
+    movementPattern: "hinge",
+    targetMuscles: ["Hamstrings", "Glutes"],
+    equipment: ["none"],
+    locations: ["home", "gym"],
+    experienceLevels: ["intermediate", "advanced"],
+    goals: ["build-muscle", "maintain"],
+    instructions:
+      "Balance on one foot, hinge at the hips as the free leg reaches behind you, then stand tall with control and switch sides.",
+  },
+  {
+    id: "dumbbell-walking-lunge",
+    name: "Dumbbell walking lunge",
+    category: "strength",
+    movementPattern: "lunge",
+    targetMuscles: ["Quads", "Glutes"],
+    equipment: ["dumbbells"],
+    locations: ["home", "gym"],
+    experienceLevels: ["intermediate", "advanced"],
+    goals: ["build-muscle", "maintain"],
+    instructions:
+      "Hold light dumbbells at your sides, step forward into a controlled lunge, push through the front foot to continue, and alternate legs.",
+  },
+  {
+    id: "single-leg-calf-raise",
+    name: "Single-leg calf raise",
+    category: "strength",
+    movementPattern: "calf",
+    targetMuscles: ["Calves"],
+    equipment: ["stable-surface"],
+    locations: ["home", "gym"],
+    experienceLevels: ["intermediate", "advanced"],
+    goals: ["build-muscle", "maintain"],
+    instructions:
+      "Stand near a stable support, rise onto the ball of one foot, lower your heel slowly, and switch sides.",
+  },
+  {
+    id: "pistol-squat-to-box",
+    name: "Pistol squat to box",
+    category: "strength",
+    movementPattern: "squat",
+    targetMuscles: ["Quads", "Glutes", "Core"],
+    equipment: ["stable-surface"],
+    locations: ["home", "gym"],
+    experienceLevels: ["advanced"],
+    goals: ["build-muscle", "maintain"],
+    instructions:
+      "Stand in front of a stable box or chair, extend one leg, sit back under control to lightly touch the surface, then stand and switch sides.",
+  },
+  {
+    id: "barbell-front-squat",
+    name: "Barbell front squat",
+    category: "strength",
+    movementPattern: "squat",
+    targetMuscles: ["Quads", "Glutes", "Core"],
+    equipment: ["barbell"],
+    locations: ["gym"],
+    experienceLevels: ["advanced"],
+    goals: ["build-muscle", "maintain"],
+    instructions:
+      "With the bar secured across the front of your shoulders, brace your torso, squat to a comfortable depth, then stand tall. Use rack safety arms.",
+  },
+  {
+    id: "barbell-romanian-deadlift",
+    name: "Barbell Romanian deadlift",
+    category: "strength",
+    movementPattern: "hinge",
+    targetMuscles: ["Hamstrings", "Glutes", "Back"],
+    equipment: ["barbell"],
+    locations: ["gym"],
+    experienceLevels: ["intermediate", "advanced"],
+    goals: ["build-muscle", "maintain"],
+    instructions:
+      "Hold the bar in front of your thighs, brace and push your hips back with a soft knee bend, then stand by driving your hips forward.",
   },
   {
     id: "glute-bridge",
@@ -382,6 +488,32 @@ export const exerciseCatalog = [
     goals: ["build-muscle", "lose-weight", "maintain"],
     instructions:
       "Sit with your back supported, place your feet on the platform, press it away without locking your knees, then return slowly.",
+  },
+  {
+    id: "leg-extension",
+    name: "Leg extension",
+    category: "strength",
+    movementPattern: "squat",
+    targetMuscles: ["Quads"],
+    equipment: ["leg-extension-machine"],
+    locations: ["gym"],
+    experienceLevels: ["beginner", "intermediate", "advanced"],
+    goals: ["build-muscle", "maintain"],
+    instructions:
+      "Sit with your back supported and knees aligned with the machine pivot, extend your legs smoothly, then lower the weight with control.",
+  },
+  {
+    id: "seated-leg-curl",
+    name: "Seated leg curl",
+    category: "strength",
+    movementPattern: "hinge",
+    targetMuscles: ["Hamstrings"],
+    equipment: ["leg-curl-machine"],
+    locations: ["gym"],
+    experienceLevels: ["beginner", "intermediate", "advanced"],
+    goals: ["build-muscle", "maintain"],
+    instructions:
+      "Sit with the machine pads adjusted comfortably, curl your heels down and back, then return the weight slowly.",
   },
   {
     id: "lat-pulldown",
