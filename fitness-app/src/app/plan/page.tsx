@@ -46,6 +46,12 @@ const categoryLabels = {
   mobility: "Mobility",
 } as const;
 
+const timedHoldExerciseIds = new Set([
+  "wall-sit",
+  "forearm-plank",
+  "hollow-body-hold",
+  "side-plank",
+]);
 
 export default function PlanPage({
   searchParams,
@@ -154,8 +160,8 @@ async function PlanContent({
         {preferences ? (
           <p className="mt-4 leading-relaxed text-muted-foreground">
             Exercises are selected from the catalog to match your answers. This
-            is an initial plan preview; sets, reps, and progression will be
-            added later.
+            initial plan uses a baseline of 3 sets per exercise; you can add
+            more sets as you progress.
           </p>
         ) : (
           <p className="mt-4 leading-relaxed text-muted-foreground">
@@ -260,6 +266,12 @@ async function PlanContent({
                             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                               {exercise.instructions}
                             </p>
+                            <p className="mt-2 text-sm font-medium text-foreground">
+                               3 sets ·{" "}
+                              {timedHoldExerciseIds.has(exercise.id)
+                                ? "20–30 second hold"
+                                : "8–12 reps"}
+                            </p>
                             <p className="mt-2 text-xs text-muted-foreground">
                               Targets: {exercise.targetMuscles.join(", ")}
                             </p>
@@ -269,6 +281,14 @@ async function PlanContent({
                     )}
                   </section>
                 ))}
+              </div>
+              <div className="mt-10 flex justify-center">
+                <Link
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  href="/dashboard"
+                >
+                  Continue <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </>
           )}
