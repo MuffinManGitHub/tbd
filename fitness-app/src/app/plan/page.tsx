@@ -143,6 +143,14 @@ async function PlanContent({
     (count, day) => count + day.workout.exercises.length,
     0,
   );
+  const dashboardHref = preferences
+    ? `/dashboard?${new URLSearchParams({
+        goal: preferences.goal,
+        experience: preferences.experience,
+        workoutLocation: preferences.workoutLocation,
+        workoutSplit: preferences.workoutSplit,
+      }).toString()}`
+    : "/dashboard";
 
   return (
     <section
@@ -285,7 +293,7 @@ async function PlanContent({
               <div className="mt-10 flex justify-center">
                 <Link
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                  href="/dashboard"
+                  href={dashboardHref}
                 >
                   Continue <span aria-hidden="true">→</span>
                 </Link>
